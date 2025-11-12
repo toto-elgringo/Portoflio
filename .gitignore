@@ -1,0 +1,47 @@
+# Fichiers de configuration sensibles
+init_db.php
+config.php
+.env
+.env.local
+.env.*.local
+
+# Informations d'identification
+credentials.json
+secrets.json
+*.key
+*.pem
+
+# Fichiers de session PHP
+sessions/
+tmp/
+temp/
+
+# Fichiers uploadés par les utilisateurs
+uploads/
+public/uploads/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Cache
+cache/
+*.cache
+
+# Vendor (si vous utilisez Composer)
+vendor/
+
+# Node modules (si vous utilisez npm/yarn)
+node_modules/

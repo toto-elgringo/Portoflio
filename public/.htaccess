@@ -1,0 +1,11 @@
+# Serve existing files directly
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Default DirectoryIndex to index.php
+DirectoryIndex index.php
+
+# Custom 404 for Apache
+ErrorDocument 404 /404.php

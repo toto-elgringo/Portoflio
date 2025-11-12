@@ -1,0 +1,172 @@
+/* base style placeholder */
+/* TIMELINE LEFT LINE, CARDS RIGHT */
+.timeline {
+  position: relative;
+  margin: 3rem auto;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-title {
+  font-size: 3rem;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.page-subtitle {
+  font-size: 1.5rem;
+  text-align: center;
+  text-align: center;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 0;
+  left: 258px; /* Adjusted to 20px */
+  width: 4px;
+  height: 100%;
+  background: #e0e0e0;
+  z-index: -1;
+}
+.timeline-item {
+  position: relative;
+  margin: 2rem 0;
+  display: flex;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translateY(40px);
+}
+.timeline-dot {
+  position: absolute;
+  left: 12px;
+  top: 24px;
+  width: 16px;
+  height: 16px;
+  background: #000;
+  border-radius: 50%;
+  z-index: 2;
+}
+.timeline-card {
+  margin-left: 40px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  flex: 1;
+  transition: all 0.3s ease;
+}
+.timeline-card h3.phase {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+.timeline-card h2.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.timeline-card .duration {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #666;
+}
+.timeline-card .desc {
+  font-size: 0.95rem;
+  color: #444;
+  line-height: 1.4;
+}
+.tags {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tags span {
+  background: #f0f0f0;
+  color: #000;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+/* Hover effect: card turns black, text white */
+.timeline-card:hover {
+  background: #000;
+  color: #fff;
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.timeline-card:hover h2.title,
+.timeline-card:hover h3.phase,
+.timeline-card:hover .duration,
+.timeline-card:hover .desc {
+  color: #fff;
+}
+.timeline-card:hover .tags span {
+  background: #fff;
+  color: #000;
+}
+
+/* --- FIX: Nav lock black --- */
+.nav {
+  background: #000 !important;
+  color: #fff !important;
+}
+.nav .brand,
+.nav .brand a,
+.nav .info {
+  color: #fff !important;
+}
+
+/* --- FIX: Center timeline & remove horizontal overflow --- */
+.learning-page,
+.learning-page * {
+  box-sizing: border-box;
+}
+html,
+body,
+.learning-page {
+  overflow-x: hidden;
+}
+
+.timeline-item {
+  max-width: min(46vw, 520px);
+}
+.timeline-item.left {
+  float: left;
+  clear: both;
+}
+.timeline-item.right {
+  float: right;
+  clear: both;
+}
+
+@media (max-width: 1130px) {
+  .timeline-line {
+    left: 18px; /* Adjusted to 20px */
+  }
+
+  .timeline::before {
+    left: 24px;
+    transform: none;
+  }
+  .timeline-item,
+  .timeline-item.left,
+  .timeline-item.right {
+    float: none;
+    max-width: none;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .timeline-item .content {
+    margin-left: 36px;
+  }
+}

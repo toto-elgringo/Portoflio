@@ -1,0 +1,442 @@
+body {
+  font-family: Inter, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #000;
+  overflow-x: hidden;
+}
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 50;
+  background: #fff;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1600px;
+  margin: 150px auto;
+  padding: 0 20px;
+  color: #333;
+  font-size: 1rem;
+}
+.hero {
+  width: 100%;
+  text-align: center;
+}
+.big-line {
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  margin: 0.25rem 0;
+  line-height: 0.9;
+  text-transform: uppercase;
+  font-size: clamp(120px, 22vw, 240px);
+  white-space: nowrap;
+}
+.intro {
+  max-width: 1600px;
+  margin: 100px auto;
+  padding: 0 20px;
+}
+.intro p {
+  font-size: clamp(22px, 2.5vw, 50px);
+  font-weight: 800;
+  line-height: 1.4;
+}
+.black-panel {
+  background: #0b0b0b;
+  color: #fff;
+  padding: 120px 0;
+  margin-top: 60px;
+}
+.bio-grid {
+  display: grid;
+  grid-template-columns: 1fr 500px;
+  gap: 100px;
+  align-items: center;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.bio-text {
+  opacity: 0.9;
+  line-height: 1.6;
+  font-style: italic;
+  font-size: 2rem;
+}
+.bio-photo img {
+  width: 100%;
+  height: 700px;
+  object-fit: cover;
+  border: 6px solid #e1e1e1;
+  border-radius: 4px;
+}
+.divider {
+  border: 0;
+  border-top: 2px solid #fff;
+  margin: 100px auto;
+  max-width: 1550px;
+}
+.stacks {
+  max-width: 1600px;
+  margin: 100px auto;
+  padding: 0 20px;
+  text-align: left;
+}
+.stack-title {
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+  opacity: 0.85;
+  margin-bottom: 28px;
+}
+.stack-block {
+  font-size: 1.3rem;
+  font-weight: 700;
+  opacity: 0.95;
+  line-height: 2.2;
+  text-align: right;
+  width: 45%;
+  justify-self: right;
+}
+.projects {
+  max-width: 1600px;
+  margin: 120px auto;
+  padding: 0 20px;
+}
+.projects-title {
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+  opacity: 0.85;
+  margin-bottom: 40px;
+}
+.project-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  color: #fff;
+  border: 0;
+  border-top: 4px solid #fff;
+  border-bottom: 4px solid #fff;
+  padding: 30px 8px;
+  font-size: 1.6rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: opacity 0.2s, background 0.3s;
+  margin: 25px 0;
+}
+.project-row .arrow {
+  transition: transform 0.3s;
+}
+.project-row.open .arrow {
+  transform: rotate(90deg);
+}
+.project-row:hover {
+  opacity: 0.85;
+}
+.project-content {
+  max-width: 1600px;
+  margin: 0 auto 50px;
+  padding: 40px 20px;
+  background: #111;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 600px;
+  gap: 80px;
+  align-items: start;
+}
+.project-content img {
+  width: 100%;
+  display: block;
+  border: 4px solid #333;
+}
+.project-content p {
+  margin: 0;
+  opacity: 0.95;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* === Project grid Figma-like === */
+.project-content .project-grid.figma-like {
+  display: grid;
+  grid-template-columns: minmax(280px, 520px) 1fr;
+  gap: 64px;
+  align-items: start;
+  padding: 10px 0 20px;
+}
+.project-content .grid-right-head {
+  display: none;
+}
+.project-content .grid-project-title {
+  margin: 0 0 12px 0;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-align: right;
+  color: #fff;
+}
+.about-page .project-content {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 24px;
+  border-radius: 14px;
+}
+.project-content .grid-left .field {
+  margin: 14px 0;
+}
+.project-content .field-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+}
+.project-content .field-text {
+  opacity: 0.9;
+  margin: 0;
+}
+.project-content .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+.project-content .tag {
+  background: #fff;
+  color: #000;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+.project-content .tag-soft {
+  background: #fff;
+  color: #000;
+}
+.project-content .btn.white-pill {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  font-weight: 700;
+  border: 0;
+}
+.project-content .img img {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+  border: 0;
+}
+
+/* === Figma strict layout: About -> Project grid opened === */
+.projects {
+  margin: 100px auto;
+  padding: 0 24px;
+}
+
+.about-page .project-content {
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 28px 28px 28px 28px;
+  max-width: 1360px;
+  margin: 0 auto 56px;
+}
+
+.project-content .project-grid.figma-like {
+  display: grid;
+  grid-template-columns: minmax(320px, 520px) minmax(420px, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.project-content .grid-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.project-content .grid-right-head {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+.project-content .grid-project-title {
+  margin: 0 0 16px 0;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-align: right;
+}
+
+.project-content .img {
+  width: min(620px, 100%);
+}
+.project-content .img img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 0;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.project-content .grid-left .field {
+  margin: 16px 0;
+}
+.project-content .field-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+}
+.project-content .field-text {
+  margin: 0;
+  opacity: 0.92;
+}
+
+.project-content .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.project-content .tag {
+  background: #fff;
+  color: #000;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+.project-content .tag-soft {
+  background: #fff;
+  color: #000;
+}
+
+.project-content .btn.white-pill {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  font-weight: 700;
+  border: 0;
+}
+
+@media (max-width: 980px) {
+  .project-content .project-grid.figma-like {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .project-content .grid-project-title {
+    text-align: left;
+    font-size: 34px;
+  }
+  .project-content .grid-right {
+    align-items: flex-start;
+  }
+  .project-content .img {
+    width: 100%;
+  }
+}
+
+@media (max-width: 830px) {
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .stacks {
+    max-width: 1600px;
+    margin: 100px auto;
+    padding: 0 20px;
+    text-align: left;
+  }
+}
+
+/* --- FIX: Nav lock black --- */
+.nav {
+  background: #000 !important;
+  color: #fff !important;
+}
+.nav .brand,
+.nav .brand a,
+.nav .info {
+  color: #fff !important;
+}
+
+/* --- HARD-FIX: About mobile overflow-x & grid clamping --- */
+.about-page,
+.about-page * {
+  box-sizing: border-box;
+}
+html,
+body,
+.about-page {
+  overflow-x: hidden;
+}
+
+.about-page .project-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  padding-inline: 16px;
+  gap: clamp(12px, 4vw, 40px);
+}
+.about-page .grid-left,
+.about-page .grid-right,
+.about-page .project-content,
+.about-page .projects {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.about-page .img,
+.about-page .img img {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.about-page .projects-title {
+  width: auto;
+  max-width: 100%;
+  text-align: left;
+}
+
+@media (max-width: 980px) {
+  .about-page .project-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-inline: 16px;
+  }
+  .about-page .projects {
+    padding: 0 16px;
+  }
+  .about-page .projects-title {
+    width: 100%;
+    text-align: left;
+  }
+}

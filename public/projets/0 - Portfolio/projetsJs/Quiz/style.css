@@ -1,0 +1,42 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 30px;
+  background-color: #f0f0f0;
+}
+#quiz-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 400px;
+  margin: auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+h2 {
+  font-size: 20px;
+}
+.btn {
+  display: block;
+  margin: 10px 0;
+  padding: 10px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: left;
+}
+.btn:hover {
+  background-color: #0056b3;
+}
+#score {
+  font-size: 18px;
+  margin-top: 20px;
+  color: green;
+}
+#restart-btn {
+  background-color: #28a745;
+  margin-top: 15px;
+}
+#restart-btn:hover {
+  background-color: #1e7e34;
+}

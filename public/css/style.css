@@ -1,0 +1,104 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  background: #fff;
+  color: #000;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* NAV BAR */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  font-weight: 700;
+  z-index: 100;
+}
+.nav .brand,
+.nav .info {
+  cursor: pointer;
+}
+
+/* NAV OVERLAY */
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  color: #fff;
+  transform: translateX(100%);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.nav-overlay .close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 32px;
+  cursor: pointer;
+}
+.nav-links {
+  list-style: none;
+  text-align: center;
+  font-size: 32px;
+  line-height: 2;
+}
+.nav-links li {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.nav-links a {
+  color: #fff;
+}
+
+/* PAGE TRANSITION */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  transform: translateX(100%);
+  z-index: 200;
+  pointer-events: none;
+}
+
+/* GENERIC PAGE */
+.page {
+  background: #fff;
+  color: #000;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.page-wrapper {
+  min-height: 100vh;
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- FIX: Navbar always black & white text (removed dynamic color) --- */
+.nav {
+  background: #000 !important;
+  color: #fff !important;
+}
+.nav .brand,
+.nav .brand a,
+.nav .info {
+  color: #fff !important;
+}

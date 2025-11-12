@@ -1,0 +1,72 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.5rem;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #153677, #4e085f);
+  padding: 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.curency-App {
+  margin-top: 200px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 30px;
+}
+
+.input {
+  margin: 30px 0;
+}
+
+input {
+    font-size: inherit;
+}
+
+button {
+  width: 100%;
+  height: 30px;
+  border-radius: 10px;
+}
+
+.resultat {
+  background-color: yellow;
+  padding: 15px 10px;
+  border-radius: 10px;
+  border: 1px solid #000;
+}
+
+.resultat input {
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

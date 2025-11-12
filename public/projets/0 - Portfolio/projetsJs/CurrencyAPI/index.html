@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="curency-App">
+      <h2>💱 Convertisseur Euro - Dollar</h2>
+      <div class="input">
+        <label>Entrez la valeur en euros :</label>
+        <input type="number" id="valeur" placeholder="Ex: 100">
+      </div>
+
+      <button id="convertir" class="convertir">Convertir</button>
+
+      <div class="input">
+        <label>Valeur en euros :</label>
+        <input type="text" id="euros" readonly placeholder="Résultat en euros">
+      </div>
+
+      <div class="input resultat">
+        <label>Valeur en dollars :</label>
+        <input type="text" id="dollars" readonly placeholder="Résultat en dollars">
+      </div>
+
+      <div class="error" id="error"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

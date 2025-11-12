@@ -1,0 +1,310 @@
+/* INDEX LAYOUT */
+.viewport {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+.section {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+.section .col {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.col.big {
+  box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.3);
+}
+.col.big .mask {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: inset(0 0 0 0);
+}
+.col.big img.bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.15);
+}
+.thumb {
+  width: 220px;
+  height: 220px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.label-line {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 24px;
+  opacity: 0;
+  transform: translateY(18px);
+}
+.layout-even .label-line {
+  flex-direction: row-reverse;
+}
+
+/* === Project Drawer (left panel) === */
+.project-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 90;
+  transition: opacity 0.25s ease;
+}
+.project-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: min(560px, 92vw);
+  background: #0c0f16;
+  color: #eaeef5;
+  transform: translateX(-100%);
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 8px 0 24px rgba(0, 0, 0, 0.4);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+.project-drawer.open {
+  transform: translateX(0);
+}
+.project-drawer-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.project-drawer .drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 24px 24px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.project-drawer .drawer-title {
+  font-size: clamp(18px, 2.2vw, 26px);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.drawer-close {
+  border: none;
+  background: transparent;
+  color: #aab3c2;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+.drawer-close:hover {
+  color: #fff;
+  transform: scale(1.04);
+}
+
+.project-drawer .drawer-body {
+  padding: 18px 24px 30px;
+  overflow: auto;
+}
+.drawer-media {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #0b1220;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.drawer-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.drawer-desc {
+  color: #c6cfdb;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  font-size: 15px;
+}
+.drawer-link {
+  display: inline-block;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid #2c7be5;
+  color: #eaf2ff;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  background: rgba(44, 123, 229, 0.12);
+}
+.drawer-link:hover {
+  background: rgba(44, 123, 229, 0.22);
+  transform: translateY(-1px);
+}
+@media (max-width: 600px) {
+  .project-drawer {
+    width: 100vw;
+  }
+}
+
+.drawer-meta {
+  margin-bottom: 12px;
+}
+.drawer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0;
+}
+.tag {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #eee;
+  font-size: 0.85rem;
+}
+.tag-soft {
+  background: #f6f6f6;
+  color: #333;
+}
+.drawer-time {
+  opacity: 0.8;
+  margin: 0 0 6px;
+}
+
+/* === Drawer redesign (Figma-like) === */
+.project-drawer {
+  background: #000;
+  color: #fff;
+  width: min(520px, 92vw);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.project-drawer .drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 24px 8px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.drawer-title {
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.drawer-close {
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.project-drawer .drawer-body {
+  padding: 20px 24px 28px 24px;
+}
+.drawer-section {
+  margin: 18px 0 16px 0;
+}
+.drawer-section-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 6px 0;
+}
+.drawer-paragraph {
+  opacity: 0.88;
+  margin: 0;
+}
+.drawer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 6px 0 0 0;
+}
+.drawer-tags .tag {
+  background: #fff;
+  color: #000;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+.drawer-tags .tag-soft {
+  background: #fff;
+  color: #000;
+}
+.drawer-time {
+  opacity: 0.88;
+  margin: 0;
+}
+.drawer-cta {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  font-weight: 700;
+  border: 0;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.drawer-cta:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+/* --- FIX: Responsive layout for index sections --- */
+@media (max-width: 900px) {
+  .section {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+  /* Ensure text block (.col.small) appears first and the background image after */
+  .section .col {
+    width: 100%;
+    height: 100%;
+  }
+  .section .col.small {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+  }
+  .section .col.big {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  /* Make the background image area fill available height while keeping animation */
+  .col.big .mask {
+    height: 60vh;
+  }
+  .col.big img.bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

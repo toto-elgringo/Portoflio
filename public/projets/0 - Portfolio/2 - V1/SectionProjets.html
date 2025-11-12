@@ -1,0 +1,82 @@
+    <!-- Section Projets -->
+    <section class="projects">
+        <div class="container">
+            <h2>Mes Projets</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="images/projet1.jpg" alt="Projet 1">
+                    <h3>Projet 1</h3>
+                    <p>Description du projet 1.</p>
+                </div>
+                <div class="project-card">
+                    <img src="images/projet2.jpg" alt="Projet 2">
+                    <h3>Projet 2</h3>
+                    <p>Description du projet 2.</p>
+                </div>
+                <!-- Ajouter d'autres projets ici -->
+            </div>
+        </div>
+    </section>
+
+
+
+
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    .project-card {
+        padding: 15px;
+        background: #fff;
+        border: 1px solid #ddd;
+        text-align: center;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .project-card img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+    }
+    
+    .project-card h3 {
+        margin-top: 10px;
+        font-size: 1.2rem;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <section class="skills">
+        <div class="container">
+            <h2>Mes compétences</h2>
+            <ul>
+                <li>HTML, CSS, JavaScript</li>
+                <li>PHP, MySQL</li>
+                <li>Frameworks : React (en apprentissage)</li>
+            </ul>
+        </div>
+    </section>
+
+
+    .skills ul {
+        list-style: none;
+        padding: 0;
+        text-align: center;
+    }
+    
+    .skills li {
+        margin: 5px 0;
+    }

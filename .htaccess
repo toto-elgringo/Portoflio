@@ -1,0 +1,16 @@
+# Redirige tout ce qui arrive à la racine vers /public (réécriture interne)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Si l'URL vise déjà /public, ne rien faire
+  RewriteRule ^public/ - [L]
+
+  # Si on arrive sur la racine "/", on envoie vers /public/
+  RewriteRule ^$ public/ [L]
+
+  # Pour tout le reste, on préfixe par /public/
+  RewriteRule (.*) public/$1 [L]
+</IfModule>
+
+# Sécurité : pas d'index de répertoire si jamais un listing est possible
+Options -Indexes
